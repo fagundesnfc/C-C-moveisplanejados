@@ -361,6 +361,131 @@
     .link-orcamento:hover { color: var(--vermelho-escuro); border-color: var(--vermelho-escuro); }
     .link-orcamento svg { width: 18px; height: 18px; }
 
+
+    /* Projetos realizados */
+    .galeria {
+      list-style: none;
+      margin: 0 -20px;
+      padding: 0 20px 6px;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 78%;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding: 0 20px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+
+    .foto {
+      scroll-snap-align: start;
+      border: 2px solid var(--preto);
+      padding: 8px;
+      background: var(--branco);
+    }
+
+    .foto button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: var(--cinza-claro);
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .foto img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    .foto button::after {
+      /* puxador amarelo no canto, como detalhe */
+      content: "";
+      position: absolute;
+      right: 10px; bottom: 10px;
+      width: 4px; height: 26px;
+      background: var(--amarelo);
+      box-shadow: 0 0 0 2px var(--preto);
+    }
+
+    .foto figcaption {
+      padding: 12px 4px 4px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--preto);
+      line-height: 1.35;
+    }
+
+    .dica-galeria {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: var(--texto-suave);
+    }
+
+    .chamada-galeria {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chamada-galeria .btn { flex: 1 1 240px; }
+
+    .btn-contorno-escuro {
+      background: var(--branco);
+      color: var(--preto);
+      border-color: var(--preto);
+    }
+    .btn-contorno-escuro:hover { background: var(--cinza-claro); }
+
+    /* Foto ampliada */
+    .ampliada {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      max-width: 100vw;
+      max-height: 100vh;
+      width: 100%;
+      height: 100%;
+    }
+    .ampliada::backdrop { background: rgba(17,17,17,.92); }
+    .ampliada-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 12px 16px;
+      gap: 12px;
+    }
+    .ampliada img {
+      max-width: 100%;
+      max-height: calc(100% - 50px);
+      object-fit: contain;
+      border: 3px solid var(--branco);
+    }
+    .ampliada p {
+      margin: 0;
+      color: var(--branco);
+      font-weight: 600;
+      text-align: center;
+    }
+    .ampliada .fechar {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 44px; height: 44px;
+      border: 2px solid var(--branco);
+      background: var(--vermelho);
+      color: var(--branco);
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
     /* Sobre */
     .sobre {
       display: grid;
@@ -601,6 +726,14 @@
       .btn-whats { grid-column: 1 / -1; }
       .ambientes { grid-template-columns: 1fr 1fr; }
       .local { grid-template-columns: 1fr 1fr; }
+      .galeria {
+        margin: 0;
+        padding: 0;
+        grid-auto-flow: row;
+        grid-template-columns: repeat(3, 1fr);
+        overflow: visible;
+      }
+      .dica-galeria { display: none; }
       .rodape-grid { grid-template-columns: 1.4fr 1fr 1fr; }
     }
 
@@ -893,8 +1026,59 @@
       </div>
     </section>
 
+    <!-- ============ PROJETOS REALIZADOS ============ -->
+    <section id="projetos" class="secao-cinza" aria-labelledby="t-projetos">
+      <div class="container">
+        <h2 class="titulo-secao" id="t-projetos">Projetos realizados</h2>
+        <p class="intro-secao">Alguns trabalhos entregues pela C&amp;C. Toque na foto para ver maior.</p>
+
+        <ul class="galeria">
+          <li>
+            <figure class="foto" style="margin:0">
+              <button type="button" class="js-ampliar" data-src="img/painel-ripado-porta-camuflada.jpg" aria-label="Ampliar foto: painel ripado com porta camuflada e rack">
+                <img src="img/painel-ripado-porta-camuflada.jpg" width="1200" height="900" loading="lazy" decoding="async"
+                     alt="Sala com painel de madeira para TV, parede ripada com porta camuflada e rack branco com portas">
+              </button>
+              <figcaption>Painel ripado com porta camuflada e rack</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="foto" style="margin:0">
+              <button type="button" class="js-ampliar" data-src="img/painel-ripado-prateleira-led.jpg" aria-label="Ampliar foto: painel ripado com prateleira iluminada">
+                <img src="img/painel-ripado-prateleira-led.jpg" width="900" height="1200" loading="lazy" decoding="async"
+                     alt="Painel de TV em madeira com ripas nas laterais, prateleira branca com fita de LED e rack branco de três portas">
+              </button>
+              <figcaption>Painel ripado com prateleira iluminada</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="foto" style="margin:0">
+              <button type="button" class="js-ampliar" data-src="img/painel-rack-suspenso.jpg" aria-label="Ampliar foto: painel com ripado e rack suspenso">
+                <img src="img/painel-rack-suspenso.jpg" width="900" height="1200" loading="lazy" decoding="async"
+                     alt="Painel de TV cinza claro sobre ripado de madeira escura, aparador em madeira e rack suspenso com três gavetas">
+              </button>
+              <figcaption>Painel com ripado e rack suspenso</figcaption>
+            </figure>
+          </li>
+        </ul>
+        <p class="dica-galeria">Arraste para o lado para ver mais →</p>
+
+        <div class="chamada-galeria">
+          <a class="btn btn-principal" target="_blank" rel="noopener"
+             href="https://wa.me/5511976085578?text=Ol%C3%A1!%20Vim%20pelo%20site%2C%20vi%20os%20projetos%20e%20gostaria%20de%20um%20or%C3%A7amento.">
+            <svg aria-hidden="true"><use href="#i-whats"/></svg>
+            Quero um projeto assim
+          </a>
+          <a class="btn btn-contorno-escuro" href="https://www.instagram.com/aparecido_planejados3" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-insta"/></svg>
+            Mais fotos no Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ SOBRE ============ -->
-    <section id="sobre" class="secao-cinza" aria-labelledby="t-sobre">
+    <section id="sobre" aria-labelledby="t-sobre">
       <div class="container">
         <h2 class="titulo-secao" id="t-sobre">Sobre a C&amp;C</h2>
         <div class="sobre" style="margin-top:24px">
@@ -911,7 +1095,7 @@
     </section>
 
     <!-- ============ AVALIAÇÃO + PIX ============ -->
-    <section aria-label="Avaliação e pagamento">
+    <section class="secao-cinza" aria-label="Avaliação e pagamento">
       <div class="container paineis">
         <div class="painel painel-avaliar" id="avaliar">
           <div class="painel-inner">
@@ -951,7 +1135,7 @@
     </section>
 
     <!-- ============ ONDE ESTAMOS ============ -->
-    <section id="contato" class="secao-cinza" aria-labelledby="t-contato">
+    <section id="contato" aria-labelledby="t-contato">
       <div class="container">
         <h2 class="titulo-secao" id="t-contato">Onde estamos</h2>
         <p class="intro-secao">Atendemos Ferraz de Vasconcelos e região. Passe aqui ou chame no WhatsApp para combinar uma visita.</p>
@@ -1028,6 +1212,14 @@
     <svg aria-hidden="true"><use href="#i-whats"/></svg>
   </a>
 
+  <dialog class="ampliada" id="ampliada" aria-label="Foto ampliada">
+    <div class="ampliada-inner">
+      <button type="button" class="fechar" id="fecharAmpliada" aria-label="Fechar">&times;</button>
+      <img id="ampliadaImg" src="" alt="">
+      <p id="ampliadaLegenda"></p>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1085,6 +1277,26 @@
           whatsFixo.setAttribute("tabindex", mostrar ? "0" : "-1");
         }).observe(whatsTopo);
       }
+
+      // Foto ampliada
+      var ampliada = document.getElementById("ampliada");
+      var ampliadaImg = document.getElementById("ampliadaImg");
+      var ampliadaLegenda = document.getElementById("ampliadaLegenda");
+      document.querySelectorAll(".js-ampliar").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var img = btn.querySelector("img");
+          var legenda = btn.parentNode.querySelector("figcaption");
+          if (!ampliada.showModal) { window.open(btn.dataset.src, "_blank"); return; }
+          ampliadaImg.src = btn.dataset.src;
+          ampliadaImg.alt = img.alt;
+          ampliadaLegenda.textContent = legenda ? legenda.textContent : "";
+          ampliada.showModal();
+        });
+      });
+      document.getElementById("fecharAmpliada").addEventListener("click", function () { ampliada.close(); });
+      ampliada.addEventListener("click", function (e) {
+        if (e.target === ampliada || e.target.classList.contains("ampliada-inner")) ampliada.close();
+      });
 
       document.getElementById("ano").textContent = new Date().getFullYear();
     })();
