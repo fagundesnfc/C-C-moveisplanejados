@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C&amp;C Móveis Planejados | Ferraz de Vasconcelos - SP</title>
+  <meta name="description" content="Móveis planejados sob medida em Ferraz de Vasconcelos: cozinha, dormitório, closet, escritório e banheiro. Peça seu orçamento pelo WhatsApp.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:title" content="C&amp;C Móveis Planejados">
+  <meta property="og:description" content="Móveis planejados na medida da sua casa. Cozinha, dormitório, closet, escritório e banheiro em Ferraz de Vasconcelos.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111111'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23C8102E' stroke-width='4'/%3E%3Crect x='40' y='26' width='4' height='12' fill='%23FFC72C'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --preto: #111111;
+      --preto-2: #1c1c1c;
+      --vermelho: #C8102E;
+      --vermelho-escuro: #a00c24;
+      --amarelo: #FFC72C;
+      --branco: #FFFFFF;
+      --cinza-claro: #f4f2ef;
+      --cinza-linha: #dedad4;
+      --texto: #222222;
+      --texto-suave: #555555;
+      --fonte-titulo: "Archivo Black", "Arial Black", Impact, sans-serif;
+      --fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --largura: 1080px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--fonte-texto);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--texto);
+      background: var(--branco);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg { display: block; }
+    a { color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--largura);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--amarelo);
+      outline-offset: 3px;
+    }
+
+    /* ============ TOPO ============ */
+    .topo {
+      position: relative;
+      background-color: var(--preto);
+      color: var(--branco);
+      overflow: hidden;
+      /* linhas de módulos de armário ao fundo */
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 120px 100%, 100% 160px;
+    }
+
+    .topo::after {
+      /* faixa vermelha na base, como o rodapé de um armário */
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 6px;
+      background: var(--vermelho);
+    }
+
+    .topo-inner {
+      padding-top: 22px;
+      padding-bottom: 40px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--branco);
+    }
+
+    .logo-marca {
+      position: relative;
+      font-family: var(--fonte-titulo);
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: .5px;
+      padding: 9px 12px 8px;
+      border: 3px solid var(--vermelho);
+    }
+
+    .logo-marca::after {
+      /* "puxador" amarelo */
+      content: "";
+      position: absolute;
+      right: -3px; top: 50%;
+      width: 3px; height: 14px;
+      margin-top: -7px;
+      background: var(--amarelo);
+    }
+
+    .logo-marca .e { color: var(--vermelho); }
+
+    .logo-texto {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      line-height: 1.25;
+      color: #e8e8e8;
+    }
+
+    .hero {
+      margin-top: 26px;
+      max-width: 760px;
+    }
+
+    .hero h1 {
+      font-family: var(--fonte-titulo);
+      font-weight: 400;
+      font-size: clamp(30px, 7.4vw, 54px);
+      line-height: 1.08;
+      margin: 0 0 12px;
+      letter-spacing: -.3px;
+    }
+
+    .hero h1 .destaque {
+      box-shadow: inset 0 -.18em 0 var(--vermelho);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: clamp(16px, 3.9vw, 19px);
+      color: #d6d6d6;
+      max-width: 560px;
+    }
+
+    /* Botões de ação */
+    .acoes {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 620px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 12px 16px;
+      font-family: var(--fonte-texto);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      text-align: center;
+      border: 2px solid transparent;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color .15s, border-color .15s, color .15s, transform .1s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn svg { width: 22px; height: 22px; flex: none; }
+
+    .btn-principal {
+      background: var(--vermelho);
+      color: var(--branco);
+    }
+    .btn-principal:hover { background: var(--vermelho-escuro); }
+
+    .btn-whats {
+      grid-column: 1 / -1;
+      min-height: 64px;
+      font-size: 19px;
+      position: relative;
+    }
+    .btn-whats svg { width: 28px; height: 28px; }
+
+    .btn-whats .sub {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: .92;
+    }
+
+    .btn-contorno {
+      background: transparent;
+      color: var(--branco);
+      border-color: rgba(255,255,255,.35);
+    }
+    .btn-contorno:hover {
+      border-color: var(--branco);
+      background: rgba(255,255,255,.06);
+    }
+    .btn-contorno svg { color: var(--amarelo); }
+
+    .btn-escuro {
+      background: var(--preto);
+      color: var(--branco);
+    }
+    .btn-escuro:hover { background: #2b2b2b; }
+
+    .info-rapida {
+      margin-top: 18px;
+      font-size: 14px;
+      color: #bdbdbd;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+    }
+    .info-rapida span { display: inline-flex; align-items: center; gap: 7px; }
+    .info-rapida .ponto {
+      width: 8px; height: 8px; background: var(--amarelo); flex: none;
+    }
+
+    /* ============ SEÇÕES ============ */
+    section { padding: 64px 0; }
+    .secao-cinza { background: var(--cinza-claro); }
+
+    .titulo-secao {
+      font-family: var(--fonte-titulo);
+      font-weight: 400;
+      font-size: clamp(26px, 6vw, 38px);
+      line-height: 1.12;
+      color: var(--preto);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .titulo-secao::before {
+      /* encaixe: barra vermelha com cavilha amarela */
+      content: "";
+      flex: none;
+      width: 30px;
+      height: 10px;
+      background:
+        linear-gradient(var(--amarelo), var(--amarelo)) right center / 8px 10px no-repeat,
+        var(--vermelho);
+    }
+
+    .intro-secao {
+      color: var(--texto-suave);
+      margin: 0 0 32px;
+      max-width: 620px;
+    }
+
+    /* Ambientes — cartões como portas de armário */
+    .ambientes {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .porta {
+      position: relative;
+      background: var(--branco);
+      border: 2px solid var(--preto);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .porta-inner {
+      border: 1px solid var(--cinza-linha);
+      padding: 20px 20px 18px;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 6px 18px;
+      align-items: start;
+      flex: 1;
+    }
+
+    .porta::after {
+      /* puxador */
+      content: "";
+      position: absolute;
+      right: 22px;
+      top: 26px;
+      width: 4px;
+      height: 34px;
+      background: var(--preto);
+    }
+
+    .porta-desenho {
+      grid-row: span 3;
+      width: 96px;
+      height: 96px;
+      background: var(--cinza-claro);
+      border: 1px solid var(--cinza-linha);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .porta-desenho svg { width: 76px; height: 76px; }
+
+    .porta h3 {
+      font-family: var(--fonte-titulo);
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 1.15;
+      margin: 2px 30px 0 0;
+      color: var(--preto);
+    }
+
+    .porta p {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--texto-suave);
+    }
+
+    .link-orcamento {
+      justify-self: start;
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--vermelho);
+      text-decoration: none;
+      padding: 6px 0;
+      border-bottom: 2px solid var(--vermelho);
+    }
+    .link-orcamento:hover { color: var(--vermelho-escuro); border-color: var(--vermelho-escuro); }
+    .link-orcamento svg { width: 18px; height: 18px; }
+
+    /* Sobre */
+    .sobre {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .sobre blockquote {
+      margin: 0;
+      font-size: clamp(19px, 4.4vw, 24px);
+      line-height: 1.5;
+      color: var(--preto);
+      font-weight: 500;
+      padding-left: 20px;
+      border-left: 6px solid var(--vermelho);
+    }
+
+    .valores {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 2px solid var(--preto);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .valores li {
+      padding: 18px 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--preto);
+      position: relative;
+    }
+    .valores li + li { border-left: 2px solid var(--preto); }
+    .valores li::before {
+      content: "";
+      display: block;
+      width: 18px; height: 6px;
+      background: var(--vermelho);
+      margin: 0 auto 10px;
+    }
+
+    /* Avaliação + Pix: painéis */
+    .paineis {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .painel {
+      border: 2px solid var(--preto);
+      padding: 10px;
+      background: var(--branco);
+    }
+    .painel-inner {
+      border: 1px solid var(--cinza-linha);
+      padding: 26px 22px;
+      height: 100%;
+    }
+
+    .painel h2 { margin-bottom: 8px; }
+    .painel-avaliar .titulo-secao::before { display: none; }
+    .painel p { margin: 0 0 20px; color: var(--texto-suave); }
+
+    .estrelas {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .estrelas svg { width: 26px; height: 26px; }
+
+    .chave-pix {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--cinza-claro);
+      border-left: 6px solid var(--preto);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .chave-pix .rotulo {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--texto-suave);
+    }
+    .chave-pix .valor {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: clamp(19px, 5.4vw, 24px);
+      font-weight: 700;
+      color: var(--preto);
+      letter-spacing: .5px;
+      word-break: break-all;
+    }
+    .chave-pix .favorecido {
+      font-size: 14px;
+      color: var(--texto-suave);
+    }
+
+    .painel .btn { width: 100%; }
+
+    .aviso-pix {
+      font-size: 14px !important;
+      margin: 12px 0 0 !important;
+    }
+
+    /* Onde estamos */
+    .local {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .local-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 18px;
+      border: 2px solid var(--preto);
+      background: var(--branco);
+    }
+    .local-icone {
+      width: 44px; height: 44px;
+      background: var(--preto);
+      color: var(--branco);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .local-icone svg { width: 22px; height: 22px; }
+    .local-item h3 {
+      margin: 0 0 2px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--texto-suave);
+    }
+    .local-item p { margin: 0; font-weight: 600; color: var(--preto); }
+    .local-item a.mini {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--vermelho);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* ============ RODAPÉ ============ */
+    .rodape {
+      background: var(--preto);
+      color: #cfcfcf;
+      padding: 44px 0 100px;
+      border-top: 6px solid var(--vermelho);
+      font-size: 15px;
+    }
+    .rodape-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+    .rodape h2 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--amarelo);
+      margin: 0 0 8px;
+    }
+    .rodape p { margin: 0; }
+    .rodape ul { list-style: none; margin: 0; padding: 0; }
+    .rodape li + li { margin-top: 6px; }
+    .rodape a { color: var(--branco); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.3); }
+    .rodape a:hover { border-color: var(--branco); }
+    .rodape .copy {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      font-size: 13px;
+      color: #9a9a9a;
+    }
+
+    /* WhatsApp flutuante (aparece após rolar) */
+    .whats-fixo {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 50;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--vermelho);
+      color: var(--branco);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,.28);
+      border: 3px solid var(--branco);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .whats-fixo.visivel {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .whats-fixo svg { width: 30px; height: 30px; }
+
+    /* Aviso de cópia */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 60;
+      transform: translate(-50%, 30px);
+      background: var(--preto);
+      color: var(--branco);
+      padding: 13px 18px;
+      font-weight: 600;
+      font-size: 15px;
+      border-left: 6px solid var(--amarelo);
+      box-shadow: 0 8px 24px rgba(0,0,0,.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+      max-width: calc(100% - 32px);
+    }
+    .toast.mostrar {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ============ TELAS MAIORES ============ */
+    @media (min-width: 640px) {
+      .acoes { grid-template-columns: repeat(4, 1fr); }
+      .btn-whats { grid-column: 1 / -1; }
+      .ambientes { grid-template-columns: 1fr 1fr; }
+      .local { grid-template-columns: 1fr 1fr; }
+      .rodape-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+    }
+
+    @media (min-width: 900px) {
+      body { font-size: 18px; }
+      .topo-inner { padding-top: 28px; padding-bottom: 64px; }
+      .hero { margin-top: 48px; }
+      section { padding: 88px 0; }
+      .ambientes { grid-template-columns: repeat(3, 1fr); }
+      .porta-inner {
+        grid-template-columns: 1fr;
+        padding: 24px 22px 22px;
+      }
+      .porta-desenho {
+        grid-row: auto;
+        width: 100%;
+        height: 150px;
+        margin-bottom: 14px;
+      }
+      .porta-desenho svg { width: 120px; height: 120px; }
+      .porta::after { top: auto; bottom: 30px; }
+      .sobre { grid-template-columns: 1.4fr 1fr; gap: 56px; }
+      .paineis { grid-template-columns: 1fr 1fr; }
+      .rodape { padding-bottom: 44px; }
+    }
+
+    @media (max-width: 360px) {
+      .btn { font-size: 15px; padding: 10px 10px; gap: 8px; }
+      .porta-inner { grid-template-columns: 72px 1fr; padding: 16px; }
+      .porta-desenho { width: 72px; height: 72px; }
+      .porta-desenho svg { width: 58px; height: 58px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-whats" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/>
+      </symbol>
+      <symbol id="i-insta" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-estrela" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z"/>
+      </symbol>
+      <symbol id="i-mapa" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 21.5s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/>
+        <circle cx="12" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/>
+      </symbol>
+      <symbol id="i-pix" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2.8l9.2 9.2-9.2 9.2L2.8 12z"/>
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7.4 12h0M12 7.4l4.6 4.6L12 16.6"/>
+      </symbol>
+      <symbol id="i-copiar" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="12" height="13" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path fill="none" stroke="currentColor" stroke-width="2" d="M5 16V4h11"/>
+      </symbol>
+      <symbol id="i-relogio" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3.5 2"/>
+      </symbol>
+      <symbol id="i-seta" viewBox="0 0 24 24">
+        <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" d="M5 12h13M13 6l6 6-6 6"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ TOPO ============ -->
+  <header class="topo">
+    <div class="container topo-inner">
+      <a class="logo" href="#" aria-label="C&amp;C Móveis Planejados, voltar ao início">
+        <span class="logo-marca">C<span class="e">&amp;</span>C</span>
+        <span class="logo-texto">Móveis<br>Planejados</span>
+      </a>
+
+      <div class="hero">
+        <h1>Móveis planejados <span class="destaque">na medida</span> da sua casa</h1>
+        <p>Cozinha, dormitório, closet, escritório e banheiro em Ferraz de Vasconcelos</p>
+      </div>
+
+      <nav class="acoes" aria-label="Contato rápido">
+        <a class="btn btn-principal btn-whats js-whats"
+           href="https://wa.me/5511976085578?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento."
+           target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-whats"/></svg>
+          <span>Chamar no WhatsApp<span class="sub">(11) 97608-5578</span></span>
+        </a>
+        <a class="btn btn-contorno" href="https://www.instagram.com/aparecido_planejados3" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-insta"/></svg>
+          Instagram
+        </a>
+        <a class="btn btn-contorno" href="https://g.page/r/CUKIPYaf9ee4ECE/review" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-estrela"/></svg>
+          Avaliar no Google
+        </a>
+        <a class="btn btn-contorno" href="https://maps.app.goo.gl/Ymv7XLB2fqQbd2jf9" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#i-mapa"/></svg>
+          Como chegar
+        </a>
+        <button class="btn btn-contorno js-copiar-pix" type="button">
+          <svg aria-hidden="true"><use href="#i-pix"/></svg>
+          Copiar Pix
+        </button>
+      </nav>
+
+      <div class="info-rapida">
+        <span><i class="ponto" aria-hidden="true"></i>Seg. a sex., das 08:00 às 17:00</span>
+        <span><i class="ponto" aria-hidden="true"></i>Jardim Brigida, Ferraz de Vasconcelos - SP</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ AMBIENTES ============ -->
+    <section id="ambientes" aria-labelledby="t-ambientes">
+      <div class="container">
+        <h2 class="titulo-secao" id="t-ambientes">Ambientes</h2>
+        <p class="intro-secao">Cada projeto é feito sob medida. Escolha o ambiente e peça seu orçamento pelo WhatsApp.</p>
+
+        <ul class="ambientes">
+          <!-- Cozinha -->
+          <li class="porta">
+            <div class="porta-inner">
+              <div class="porta-desenho" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none" stroke="#111" stroke-width="2.2">
+                  <rect x="8" y="10" width="64" height="18"/>
+                  <line x1="29.3" y1="10" x2="29.3" y2="28"/>
+                  <line x1="50.6" y1="10" x2="50.6" y2="28"/>
+                  <rect x="4" y="44" width="72" height="5" fill="#111"/>
+                  <rect x="8" y="49" width="64" height="23"/>
+                  <line x1="29.3" y1="49" x2="29.3" y2="72"/>
+                  <line x1="50.6" y1="49" x2="50.6" y2="72"/>
+                  <line x1="50.6" y1="60" x2="72" y2="60"/>
+                  <line x1="24" y1="16" x2="24" y2="22" stroke="#C8102E" stroke-width="3"/>
+                  <line x1="34.5" y1="16" x2="34.5" y2="22" stroke="#C8102E" stroke-width="3"/>
+                  <line x1="24" y1="55" x2="24" y2="62" stroke="#C8102E" stroke-width="3"/>
+                  <line x1="56" y1="54.5" x2="66" y2="54.5" stroke="#C8102E" stroke-width="3"/>
+                  <line x1="56" y1="66" x2="66" y2="66" stroke="#C8102E" stroke-width="3"/>
+                  <rect x="36" y="38" width="8" height="6" fill="#FFC72C" stroke="#111" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <h3>Cozinha</h3>
+              <p>Armários e bancadas planejados para ter tudo à mão.</p>
+              <a class="link-orcamento" target="_blank" rel="noopener"
+                 href="https://wa.me/5511976085578?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Cozinha.">
+                Pedir orçamento <svg aria-hidden="true"><use href="#i-seta"/></svg>
+              </a>
+            </div>
+          </li>
+
+          <!-- Dormitório -->
+          <li class="porta">
+            <div class="porta-inner">
+              <div class="porta-desenho" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none" stroke="#111" stroke-width="2.2">
+                  <rect x="6" y="8" width="30" height="64"/>
+                  <line x1="21" y1="8" x2="21" y2="72"/>
+                  <line x1="17" y1="36" x2="17" y2="44" stroke="#C8102E" stroke-width="3"/>
+                  <line x1="25" y1="36" x2="25" y2="44" stroke="#C8102E" stroke-width="3"/>
+                  <rect x="44" y="36" width="30" height="16"/>
+                  <rect x="44" y="52" width="30" height="12"/>
+                  <line x1="44" y1="64" x2="44" y2="72"/>
+                  <line x1="74" y1="64" x2="74" y2="72"/>
+                  <rect x="48" y="40" width="10" height="6" fill="#FFC72C" stroke="#111" stroke-width="1.5"/>
+                  <line x1="44" y1="28" x2="74" y2="28"/>
+                </svg>
+              </div>
+              <h3>Dormitório</h3>
+              <p>Guarda-roupas, cabeceiras e painéis para um quarto organizado e aconchegante.</p>
+              <a class="link-orcamento" target="_blank" rel="noopener"
+                 href="https://wa.me/5511976085578?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Dormit%C3%B3rio.">
+                Pedir orçamento <svg aria-hidden="true"><use href="#i-seta"/></svg>
+              </a>
+            </div>
+          </li>
+
+          <!-- Closet -->
+          <li class="porta">
+            <div class="porta-inner">
+              <div class="porta-desenho" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none" stroke="#111" stroke-width="2.2">
+                  <rect x="6" y="8" width="68" height="64"/>
+                  <line x1="29" y1="8" x2="29" y2="72"/>
+                  <line x1="51" y1="8" x2="51" y2="72"/>
+                  <line x1="10" y1="18" x2="25" y2="18" stroke="#C8102E" stroke-width="3"/>
+                  <path d="M13 18v4l-3 6h9l-3-6"/>
+                  <path d="M20 18v4l-3 6h7"/>
+                  <line x1="29" y1="26" x2="51" y2="26"/>
+                  <line x1="29" y1="40" x2="51" y2="40"/>
+                  <line x1="29" y1="56" x2="51" y2="56"/>
+                  <line x1="36" y1="48" x2="44" y2="48" stroke="#C8102E" stroke-width="3"/>
+                  <line x1="36" y1="64" x2="44" y2="64" stroke="#C8102E" stroke-width="3"/>
+                  <line x1="51" y1="22" x2="74" y2="22"/>
+                  <line x1="51" y1="36" x2="74" y2="36"/>
+                  <line x1="51" y1="50" x2="74" y2="50"/>
+                  <rect x="56" y="27" width="8" height="9" fill="#FFC72C" stroke="#111" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <h3>Closet</h3>
+              <p>Divisórias, gavetas e cabideiros na medida do que você precisa guardar.</p>
+              <a class="link-orcamento" target="_blank" rel="noopener"
+                 href="https://wa.me/5511976085578?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Closet.">
+                Pedir orçamento <svg aria-hidden="true"><use href="#i-seta"/></svg>
+              </a>
+            </div>
+          </li>
+
+          <!-- Escritório -->
+          <li class="porta">
+            <div class="porta-inner">
+              <div class="porta-desenho" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none" stroke="#111" stroke-width="2.2">
+                  <rect x="8" y="8" width="64" height="22"/>
+                  <line x1="29.3" y1="8" x2="29.3" y2="30"/>
+                  <line x1="50.6" y1="8" x2="50.6" y2="30"/>
+                  <line x1="8" y1="19" x2="29.3" y2="19"/>
+                  <rect x="12" y="11" width="4" height="8" fill="#FFC72C" stroke="#111" stroke-width="1.2"/>
+                  <rect x="17" y="12" width="4" height="7" fill="#111" stroke="none"/>
+                  <rect x="4" y="46" width="72" height="5" fill="#111"/>
+                  <line x1="10" y1="51" x2="10" y2="72"/>
+                  <rect x="48" y="51" width="22" height="21"/>
+                  <line x1="48" y1="61.5" x2="70" y2="61.5"/>
+                  <line x1="55" y1="56" x2="63" y2="56" stroke="#C8102E" stroke-width="3"/>
+                  <line x1="55" y1="67" x2="63" y2="67" stroke="#C8102E" stroke-width="3"/>
+                  <rect x="20" y="34" width="18" height="12"/>
+                  <line x1="29" y1="46" x2="29" y2="42"/>
+                </svg>
+              </div>
+              <h3>Escritório</h3>
+              <p>Mesas, estantes e armários para trabalhar sem bagunça.</p>
+              <a class="link-orcamento" target="_blank" rel="noopener"
+                 href="https://wa.me/5511976085578?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Escrit%C3%B3rio.">
+                Pedir orçamento <svg aria-hidden="true"><use href="#i-seta"/></svg>
+              </a>
+            </div>
+          </li>
+
+          <!-- Banheiro -->
+          <li class="porta">
+            <div class="porta-inner">
+              <div class="porta-desenho" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none" stroke="#111" stroke-width="2.2">
+                  <rect x="22" y="8" width="36" height="24"/>
+                  <line x1="40" y1="8" x2="40" y2="32"/>
+                  <rect x="62" y="12" width="12" height="28"/>
+                  <line x1="62" y1="26" x2="74" y2="26"/>
+                  <rect x="65" y="16" width="6" height="7" fill="#FFC72C" stroke="#111" stroke-width="1.2"/>
+                  <path d="M40 38v6"/>
+                  <rect x="14" y="44" width="52" height="6" fill="#111"/>
+                  <rect x="18" y="50" width="44" height="22"/>
+                  <line x1="40" y1="50" x2="40" y2="72"/>
+                  <line x1="35" y1="57" x2="35" y2="65" stroke="#C8102E" stroke-width="3"/>
+                  <line x1="45" y1="57" x2="45" y2="65" stroke="#C8102E" stroke-width="3"/>
+                </svg>
+              </div>
+              <h3>Banheiro</h3>
+              <p>Gabinetes e nichos que aproveitam cada centímetro.</p>
+              <a class="link-orcamento" target="_blank" rel="noopener"
+                 href="https://wa.me/5511976085578?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20Banheiro.">
+                Pedir orçamento <svg aria-hidden="true"><use href="#i-seta"/></svg>
+              </a>
+            </div>
+          </li>
+
+          <!-- Outro ambiente -->
+          <li class="porta">
+            <div class="porta-inner">
+              <div class="porta-desenho" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none" stroke="#111" stroke-width="2.2">
+                  <rect x="10" y="8" width="60" height="64" stroke-dasharray="5 4"/>
+                  <line x1="40" y1="26" x2="40" y2="54" stroke="#C8102E" stroke-width="4"/>
+                  <line x1="26" y1="40" x2="54" y2="40" stroke="#C8102E" stroke-width="4"/>
+                  <rect x="36" y="36" width="8" height="8" fill="#FFC72C" stroke="#111" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <h3>Outro ambiente</h3>
+              <p>Sala, lavanderia, área gourmet? Conte sua ideia e a gente planeja junto.</p>
+              <a class="link-orcamento" target="_blank" rel="noopener"
+                 href="https://wa.me/5511976085578?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.">
+                Pedir orçamento <svg aria-hidden="true"><use href="#i-seta"/></svg>
+              </a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section id="sobre" class="secao-cinza" aria-labelledby="t-sobre">
+      <div class="container">
+        <h2 class="titulo-secao" id="t-sobre">Sobre a C&amp;C</h2>
+        <div class="sobre" style="margin-top:24px">
+          <blockquote>
+            Cada casa tem um jeito, e os móveis devem acompanhar. A C&amp;C cria móveis planejados sob medida para aproveitar bem cada espaço, unindo beleza, organização e praticidade no dia a dia.
+          </blockquote>
+          <ul class="valores">
+            <li>Beleza</li>
+            <li>Organização</li>
+            <li>Praticidade</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AVALIAÇÃO + PIX ============ -->
+    <section aria-label="Avaliação e pagamento">
+      <div class="container paineis">
+        <div class="painel painel-avaliar" id="avaliar">
+          <div class="painel-inner">
+            <div class="estrelas" aria-hidden="true">
+              <svg style="color:#C8102E"><use href="#i-estrela"/></svg>
+              <svg style="color:#C8102E"><use href="#i-estrela"/></svg>
+              <svg style="color:#C8102E"><use href="#i-estrela"/></svg>
+              <svg style="color:#C8102E"><use href="#i-estrela"/></svg>
+              <svg style="color:#C8102E"><use href="#i-estrela"/></svg>
+            </div>
+            <h2 class="titulo-secao">Gostou do resultado?</h2>
+            <p>Sua avaliação no Google ajuda outras famílias da região a conhecer a C&amp;C. Leva menos de um minuto.</p>
+            <a class="btn btn-principal" href="https://g.page/r/CUKIPYaf9ee4ECE/review" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-estrela"/></svg>
+              Avaliar no Google
+            </a>
+          </div>
+        </div>
+
+        <div class="painel" id="pix">
+          <div class="painel-inner">
+            <h2 class="titulo-secao">Pagamento via Pix</h2>
+            <p>Use a chave CNPJ abaixo no app do seu banco.</p>
+            <div class="chave-pix">
+              <span class="rotulo">Chave Pix (CNPJ)</span>
+              <span class="valor">58.440.431/0001-59</span>
+              <span class="favorecido">C&amp;C Móveis Planejados</span>
+            </div>
+            <button class="btn btn-escuro js-copiar-pix" type="button">
+              <svg aria-hidden="true"><use href="#i-copiar"/></svg>
+              <span class="js-texto-copiar">Copiar chave Pix</span>
+            </button>
+            <p class="aviso-pix">Antes de confirmar, confira se o nome do recebedor é o da C&amp;C.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ONDE ESTAMOS ============ -->
+    <section id="contato" class="secao-cinza" aria-labelledby="t-contato">
+      <div class="container">
+        <h2 class="titulo-secao" id="t-contato">Onde estamos</h2>
+        <p class="intro-secao">Atendemos Ferraz de Vasconcelos e região. Passe aqui ou chame no WhatsApp para combinar uma visita.</p>
+
+        <div class="local">
+          <div class="local-item">
+            <div class="local-icone" aria-hidden="true"><svg><use href="#i-mapa"/></svg></div>
+            <div>
+              <h3>Endereço</h3>
+              <p>R. José Carlos Rios Jr., 19 - Jardim Brigida, Ferraz de Vasconcelos - SP, 08536-040</p>
+              <a class="mini" href="https://maps.app.goo.gl/Ymv7XLB2fqQbd2jf9" target="_blank" rel="noopener">Abrir no mapa →</a>
+            </div>
+          </div>
+          <div class="local-item">
+            <div class="local-icone" aria-hidden="true"><svg><use href="#i-relogio"/></svg></div>
+            <div>
+              <h3>Horário</h3>
+              <p>Segunda a sexta, das 08:00 às 17:00</p>
+            </div>
+          </div>
+          <div class="local-item">
+            <div class="local-icone" aria-hidden="true"><svg><use href="#i-whats"/></svg></div>
+            <div>
+              <h3>WhatsApp</h3>
+              <p>(11) 97608-5578</p>
+              <a class="mini js-whats" href="https://wa.me/5511976085578?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Chamar agora →</a>
+            </div>
+          </div>
+          <div class="local-item">
+            <div class="local-icone" aria-hidden="true"><svg><use href="#i-insta"/></svg></div>
+            <div>
+              <h3>Instagram</h3>
+              <p>@aparecido_planejados3</p>
+              <a class="mini" href="https://www.instagram.com/aparecido_planejados3" target="_blank" rel="noopener">Ver projetos →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape-grid">
+        <div>
+          <a class="logo" href="#" aria-label="C&amp;C Móveis Planejados, voltar ao início" style="border:0">
+            <span class="logo-marca">C<span class="e">&amp;</span>C</span>
+            <span class="logo-texto">Móveis<br>Planejados</span>
+          </a>
+          <p style="margin-top:14px">R. José Carlos Rios Jr., 19 - Jardim Brigida<br>Ferraz de Vasconcelos - SP, 08536-040</p>
+        </div>
+        <div>
+          <h2>Atendimento</h2>
+          <p>Segunda a sexta<br>08:00 às 17:00</p>
+        </div>
+        <div>
+          <h2>Contato</h2>
+          <ul>
+            <li><a href="https://wa.me/5511976085578?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp (11) 97608-5578</a></li>
+            <li><a href="https://www.instagram.com/aparecido_planejados3" target="_blank" rel="noopener">@aparecido_planejados3</a></li>
+            <li><a href="https://maps.app.goo.gl/Ymv7XLB2fqQbd2jf9" target="_blank" rel="noopener">Como chegar</a></li>
+            <li><a href="https://g.page/r/CUKIPYaf9ee4ECE/review" target="_blank" rel="noopener">Avaliar no Google</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copy">© <span id="ano">2026</span> C&amp;C Móveis Planejados · CNPJ 58.440.431/0001-59</p>
+    </div>
+  </footer>
+
+  <a class="whats-fixo" id="whatsFixo"
+     href="https://wa.me/5511976085578?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento."
+     target="_blank" rel="noopener" aria-label="Chamar no WhatsApp" tabindex="-1">
+    <svg aria-hidden="true"><use href="#i-whats"/></svg>
+  </a>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var CHAVE_PIX = "58440431000159";
+      var toast = document.getElementById("toast");
+      var timerToast;
+
+      function avisar(msg) {
+        toast.textContent = msg;
+        toast.classList.add("mostrar");
+        clearTimeout(timerToast);
+        timerToast = setTimeout(function () { toast.classList.remove("mostrar"); }, 2600);
+      }
+
+      function copiarFallback(texto) {
+        var campo = document.createElement("textarea");
+        campo.value = texto;
+        campo.setAttribute("readonly", "");
+        campo.style.position = "fixed";
+        campo.style.top = "-1000px";
+        document.body.appendChild(campo);
+        campo.select();
+        campo.setSelectionRange(0, texto.length);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(campo);
+        return ok;
+      }
+
+      function copiarPix() {
+        var sucesso = function () { avisar("Chave Pix copiada: " + CHAVE_PIX); };
+        var falha = function () { avisar("Não deu para copiar. A chave é " + CHAVE_PIX); };
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(CHAVE_PIX).then(sucesso, function () {
+            copiarFallback(CHAVE_PIX) ? sucesso() : falha();
+          });
+        } else {
+          copiarFallback(CHAVE_PIX) ? sucesso() : falha();
+        }
+      }
+
+      document.querySelectorAll(".js-copiar-pix").forEach(function (btn) {
+        btn.addEventListener("click", copiarPix);
+      });
+
+      // Botão flutuante do WhatsApp aparece quando o botão principal sai da tela
+      var whatsFixo = document.getElementById("whatsFixo");
+      var whatsTopo = document.querySelector(".btn-whats");
+      if ("IntersectionObserver" in window && whatsTopo) {
+        new IntersectionObserver(function (entradas) {
+          var mostrar = !entradas[0].isIntersecting;
+          whatsFixo.classList.toggle("visivel", mostrar);
+          whatsFixo.setAttribute("tabindex", mostrar ? "0" : "-1");
+        }).observe(whatsTopo);
+      }
+
+      document.getElementById("ano").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
