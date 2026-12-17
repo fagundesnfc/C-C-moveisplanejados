@@ -378,7 +378,42 @@
       scrollbar-width: thin;
     }
 
+    .filtros {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin: 0 -20px 18px;
+      padding: 0 20px 4px;
+      scrollbar-width: none;
+    }
+    .filtros::-webkit-scrollbar { display: none; }
+    .filtro {
+      flex: none;
+      font: 600 15px/1 var(--fonte-texto);
+      padding: 11px 14px;
+      min-height: 44px;
+      border: 2px solid var(--preto);
+      background: var(--branco);
+      color: var(--preto);
+      cursor: pointer;
+      border-radius: 2px;
+    }
+    .filtro span {
+      font-size: 12px;
+      font-weight: 700;
+      margin-left: 4px;
+      color: var(--texto-suave);
+    }
+    .filtro[aria-pressed="true"] {
+      background: var(--preto);
+      color: var(--branco);
+    }
+    .filtro[aria-pressed="true"] span { color: var(--amarelo); }
+
+    .galeria li[hidden] { display: none; }
+
     .foto {
+      margin: 0;
       scroll-snap-align: start;
       border: 2px solid var(--preto);
       padding: 8px;
@@ -473,6 +508,25 @@
       color: var(--branco);
       font-weight: 600;
       text-align: center;
+    }
+    .ampliada .nav {
+      position: absolute;
+      top: 50%;
+      width: 48px; height: 48px;
+      margin-top: -24px;
+      border: 2px solid var(--branco);
+      background: var(--preto);
+      color: var(--branco);
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .ampliada .anterior { left: 10px; }
+    .ampliada .proxima { right: 10px; }
+    .ampliada .contador {
+      font-size: 13px;
+      font-weight: 600;
+      color: #bdbdbd;
     }
     .ampliada .fechar {
       position: absolute;
@@ -733,6 +787,7 @@
         grid-template-columns: repeat(3, 1fr);
         overflow: visible;
       }
+      .filtros { flex-wrap: wrap; margin: 0 0 22px; padding: 0; overflow: visible; }
       .dica-galeria { display: none; }
       .rodape-grid { grid-template-columns: 1.4fr 1fr 1fr; }
     }
@@ -758,6 +813,7 @@
       .sobre { grid-template-columns: 1.4fr 1fr; gap: 56px; }
       .paineis { grid-template-columns: 1fr 1fr; }
       .rodape { padding-bottom: 44px; }
+      .galeria { grid-template-columns: repeat(4, 1fr); }
     }
 
     @media (max-width: 360px) {
@@ -1030,34 +1086,184 @@
     <section id="projetos" class="secao-cinza" aria-labelledby="t-projetos">
       <div class="container">
         <h2 class="titulo-secao" id="t-projetos">Projetos realizados</h2>
-        <p class="intro-secao">Alguns trabalhos entregues pela C&amp;C. Toque na foto para ver maior.</p>
+        <p class="intro-secao">Alguns trabalhos da C&amp;C. Escolha o ambiente e toque na foto para ver maior.</p>
 
-        <ul class="galeria">
-          <li>
-            <figure class="foto" style="margin:0">
-              <button type="button" class="js-ampliar" data-src="img/painel-ripado-porta-camuflada.jpg" aria-label="Ampliar foto: painel ripado com porta camuflada e rack">
-                <img src="img/painel-ripado-porta-camuflada.jpg" width="1200" height="900" loading="lazy" decoding="async"
-                     alt="Sala com painel de madeira para TV, parede ripada com porta camuflada e rack branco com portas">
+        <div class="filtros" role="group" aria-label="Filtrar fotos por ambiente">
+          <button type="button" class="filtro js-filtro" data-filtro="todos" aria-pressed="true">Todos <span>21</span></button>
+          <button type="button" class="filtro js-filtro" data-filtro="salas" aria-pressed="false">Salas <span>6</span></button>
+          <button type="button" class="filtro js-filtro" data-filtro="cozinhas" aria-pressed="false">Cozinhas <span>5</span></button>
+          <button type="button" class="filtro js-filtro" data-filtro="quartos" aria-pressed="false">Quartos e closets <span>3</span></button>
+          <button type="button" class="filtro js-filtro" data-filtro="banheiros" aria-pressed="false">Banheiros <span>5</span></button>
+          <button type="button" class="filtro js-filtro" data-filtro="escritorio" aria-pressed="false">Escritório <span>2</span></button>
+        </div>
+
+        <ul class="galeria" id="galeria">
+          <li data-cat="salas">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/sala-porta-camuflada.jpg" aria-label="Ampliar foto: Painel ripado com porta camuflada e rack">
+                <img src="img/sala-porta-camuflada-p.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Sala com painel de madeira para TV, parede ripada com porta camuflada e rack branco">
               </button>
               <figcaption>Painel ripado com porta camuflada e rack</figcaption>
             </figure>
           </li>
-          <li>
-            <figure class="foto" style="margin:0">
-              <button type="button" class="js-ampliar" data-src="img/painel-ripado-prateleira-led.jpg" aria-label="Ampliar foto: painel ripado com prateleira iluminada">
-                <img src="img/painel-ripado-prateleira-led.jpg" width="900" height="1200" loading="lazy" decoding="async"
-                     alt="Painel de TV em madeira com ripas nas laterais, prateleira branca com fita de LED e rack branco de três portas">
+          <li data-cat="salas">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/sala-prateleira-led.jpg" aria-label="Ampliar foto: Painel ripado com prateleira iluminada">
+                <img src="img/sala-prateleira-led-p.jpg" width="480" height="640" loading="lazy" decoding="async" alt="Painel de TV em madeira com ripas nas laterais, prateleira com fita de LED e rack branco de três portas">
               </button>
               <figcaption>Painel ripado com prateleira iluminada</figcaption>
             </figure>
           </li>
-          <li>
-            <figure class="foto" style="margin:0">
-              <button type="button" class="js-ampliar" data-src="img/painel-rack-suspenso.jpg" aria-label="Ampliar foto: painel com ripado e rack suspenso">
-                <img src="img/painel-rack-suspenso.jpg" width="900" height="1200" loading="lazy" decoding="async"
-                     alt="Painel de TV cinza claro sobre ripado de madeira escura, aparador em madeira e rack suspenso com três gavetas">
+          <li data-cat="salas">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/sala-rack-suspenso.jpg" aria-label="Ampliar foto: Painel com ripado, aparador e rack suspenso">
+                <img src="img/sala-rack-suspenso-p.jpg" width="480" height="640" loading="lazy" decoding="async" alt="Painel de TV cinza claro sobre ripado de madeira escura, aparador em madeira e rack suspenso com três gavetas">
               </button>
-              <figcaption>Painel com ripado e rack suspenso</figcaption>
+              <figcaption>Painel com ripado, aparador e rack suspenso</figcaption>
+            </figure>
+          </li>
+          <li data-cat="salas">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/sala-ripado-claro.jpg" aria-label="Ampliar foto: Parede ripada com rack suspenso e prateleira">
+                <img src="img/sala-ripado-claro-p.jpg" width="520" height="640" loading="lazy" decoding="async" alt="Parede ripada em madeira clara com prateleira e rack suspenso cinza de duas portas">
+              </button>
+              <figcaption>Parede ripada com rack suspenso e prateleira</figcaption>
+            </figure>
+          </li>
+          <li data-cat="salas">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/sala-painel-led.jpg" aria-label="Ampliar foto: Painel ripado com moldura iluminada">
+                <img src="img/sala-painel-led-p.jpg" width="480" height="640" loading="lazy" decoding="async" alt="Parede ripada em madeira com moldura branca iluminada por LED atrás da TV e rack suspenso branco">
+              </button>
+              <figcaption>Painel ripado com moldura iluminada</figcaption>
+            </figure>
+          </li>
+          <li data-cat="salas">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/sala-painel-branco.jpg" aria-label="Ampliar foto: Painel branco com ripado e rack com nicho">
+                <img src="img/sala-painel-branco-p.jpg" width="518" height="640" loading="lazy" decoding="async" alt="Painel branco para TV com detalhe ripado, prateleira e rack amadeirado com gavetas brancas e nicho">
+              </button>
+              <figcaption>Painel branco com ripado e rack com nicho</figcaption>
+            </figure>
+          </li>
+          <li data-cat="cozinhas">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/cozinha-cristaleira.jpg" aria-label="Ampliar foto: Cozinha com cristaleira iluminada e torre para geladeira">
+                <img src="img/cozinha-cristaleira-p.jpg" width="480" height="640" loading="lazy" decoding="async" alt="Cozinha com armários aéreos de vidro iluminados, torre para geladeira e eletros, e bancada com ripado">
+              </button>
+              <figcaption>Cozinha com cristaleira iluminada e torre para geladeira</figcaption>
+            </figure>
+          </li>
+          <li data-cat="cozinhas">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/cozinha-granito-preto.jpg" aria-label="Ampliar foto: Cozinha em L com forno embutido">
+                <img src="img/cozinha-granito-preto-p.jpg" width="480" height="640" loading="lazy" decoding="async" alt="Cozinha em L com armários brancos e amadeirados, bancada de granito preto e forno embutido">
+              </button>
+              <figcaption>Cozinha em L com forno embutido</figcaption>
+            </figure>
+          </li>
+          <li data-cat="cozinhas">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/cozinha-azulejo-hexagonal.jpg" aria-label="Ampliar foto: Cozinha em L com gaveteiro e porta-temperos">
+                <img src="img/cozinha-azulejo-hexagonal-p.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Cozinha em L com portas claras, gaveteiro aberto e porta-temperos deslizante ao lado do forno">
+              </button>
+              <figcaption>Cozinha em L com gaveteiro e porta-temperos</figcaption>
+            </figure>
+          </li>
+          <li data-cat="cozinhas">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/cozinha-gaveta-rodape.jpg" aria-label="Ampliar foto: Cozinha com gaveta no rodapé">
+                <img src="img/cozinha-gaveta-rodape-p.jpg" width="568" height="640" loading="lazy" decoding="async" alt="Armário de cozinha com gavetas e uma gaveta aberta aproveitando o espaço do rodapé">
+              </button>
+              <figcaption>Cozinha com gaveta no rodapé</figcaption>
+            </figure>
+          </li>
+          <li data-cat="cozinhas">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/cozinha-linear.jpg" aria-label="Ampliar foto: Cozinha linear com gavetas e forno embutido">
+                <img src="img/cozinha-linear-p.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Cozinha linear com armários cinza claro, puxadores embutidos, bancada preta e forno embutido">
+              </button>
+              <figcaption>Cozinha linear com gavetas e forno embutido</figcaption>
+            </figure>
+          </li>
+          <li data-cat="quartos">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/closet-portas-abertas.jpg" aria-label="Ampliar foto: Guarda-roupa com cabideiro, nichos e gavetas">
+                <img src="img/closet-portas-abertas-p.jpg" width="480" height="640" loading="lazy" decoding="async" alt="Guarda-roupa de portas abertas com prateleiras, cabideiro, nichos, gavetas e organizador de acessórios">
+              </button>
+              <figcaption>Guarda-roupa com cabideiro, nichos e gavetas</figcaption>
+            </figure>
+          </li>
+          <li data-cat="quartos">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/closet-em-l.jpg" aria-label="Ampliar foto: Closet em L com prateleiras e gaveteiros">
+                <img src="img/closet-em-l-p.jpg" width="533" height="640" loading="lazy" decoding="async" alt="Closet branco em L com prateleiras, cabideiros e gaveteiros">
+              </button>
+              <figcaption>Closet em L com prateleiras e gaveteiros</figcaption>
+            </figure>
+          </li>
+          <li data-cat="quartos">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/dormitorio-porta-espelho.jpg" aria-label="Ampliar foto: Guarda-roupa com portas de correr espelhadas">
+                <img src="img/dormitorio-porta-espelho-p.jpg" width="640" height="640" loading="lazy" decoding="async" alt="Guarda-roupa com portas de correr espelhadas, cabideiro e gaveteiro, ao lado de painel ripado">
+              </button>
+              <figcaption>Guarda-roupa com portas de correr espelhadas</figcaption>
+            </figure>
+          </li>
+          <li data-cat="banheiros">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/banheiro-bancada-nicho.jpg" aria-label="Ampliar foto: Gabinete com bancada estendida">
+                <img src="img/banheiro-bancada-nicho-p.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Banheiro com gabinete cinza de gavetas e bancada branca que se estende sobre a caixa acoplada">
+              </button>
+              <figcaption>Gabinete com bancada estendida</figcaption>
+            </figure>
+          </li>
+          <li data-cat="banheiros">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/banheiro-cuba-apoio.jpg" aria-label="Ampliar foto: Gabinete com cuba de apoio, espelheira e nicho">
+                <img src="img/banheiro-cuba-apoio-p.jpg" width="480" height="640" loading="lazy" decoding="async" alt="Banheiro com gabinete branco, cuba de apoio, espelheira e nicho na parede">
+              </button>
+              <figcaption>Gabinete com cuba de apoio, espelheira e nicho</figcaption>
+            </figure>
+          </li>
+          <li data-cat="banheiros">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/banheiro-espelheira.jpg" aria-label="Ampliar foto: Espelheira com nichos laterais">
+                <img src="img/banheiro-espelheira-p.jpg" width="636" height="640" loading="lazy" decoding="async" alt="Espelheira larga com portas de espelho e nichos laterais sobre bancada com duas torneiras">
+              </button>
+              <figcaption>Espelheira com nichos laterais</figcaption>
+            </figure>
+          </li>
+          <li data-cat="banheiros">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/banheiro-nichos-madeira.jpg" aria-label="Ampliar foto: Nichos, espelheira e gabinete amadeirados">
+                <img src="img/banheiro-nichos-madeira-p.jpg" width="480" height="640" loading="lazy" decoding="async" alt="Banheiro com três nichos e espelheira em madeira e gabinete branco com bordas amadeiradas">
+              </button>
+              <figcaption>Nichos, espelheira e gabinete amadeirados</figcaption>
+            </figure>
+          </li>
+          <li data-cat="banheiros">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/banheiro-gabinete-madeira.jpg" aria-label="Ampliar foto: Gabinete amadeirado com bancada estendida">
+                <img src="img/banheiro-gabinete-madeira-p.jpg" width="640" height="612" loading="lazy" decoding="async" alt="Gabinete amadeirado com cuba esculpida e bancada branca estendida sobre o vaso">
+              </button>
+              <figcaption>Gabinete amadeirado com bancada estendida</figcaption>
+            </figure>
+          </li>
+          <li data-cat="escritorio">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/escritorio-guarda-roupa.jpg" aria-label="Ampliar foto: Guarda-roupa e home office com ripado">
+                <img src="img/escritorio-guarda-roupa-p.jpg" width="443" height="640" loading="lazy" decoding="async" alt="Quarto com guarda-roupa de puxadores amadeirados e escrivaninha com prateleira e painel ripado">
+              </button>
+              <figcaption>Guarda-roupa e home office com ripado</figcaption>
+            </figure>
+          </li>
+          <li data-cat="escritorio">
+            <figure class="foto">
+              <button type="button" class="js-ampliar" data-src="img/quarto-escritorio-3d.jpg" aria-label="Ampliar foto: Projeto 3D: quarto com escrivaninha e armários">
+                <img src="img/quarto-escritorio-3d-p.jpg" width="515" height="640" loading="lazy" decoding="async" alt="Projeto em 3D de quarto com cama, escrivaninha em L, nichos e armários aéreos">
+              </button>
+              <figcaption>Projeto 3D: quarto com escrivaninha e armários</figcaption>
             </figure>
           </li>
         </ul>
@@ -1215,8 +1421,11 @@
   <dialog class="ampliada" id="ampliada" aria-label="Foto ampliada">
     <div class="ampliada-inner">
       <button type="button" class="fechar" id="fecharAmpliada" aria-label="Fechar">&times;</button>
+      <button type="button" class="nav anterior" id="fotoAnterior" aria-label="Foto anterior">&#8249;</button>
       <img id="ampliadaImg" src="" alt="">
       <p id="ampliadaLegenda"></p>
+      <p class="contador" id="ampliadaContador"></p>
+      <button type="button" class="nav proxima" id="fotoProxima" aria-label="Próxima foto">&#8250;</button>
     </div>
   </dialog>
 
@@ -1278,24 +1487,65 @@
         }).observe(whatsTopo);
       }
 
-      // Foto ampliada
+      // Filtros da galeria
+      var galeria = document.getElementById("galeria");
+      var itensGaleria = Array.prototype.slice.call(galeria.querySelectorAll("li"));
+      var botoesFiltro = document.querySelectorAll(".js-filtro");
+      botoesFiltro.forEach(function (botao) {
+        botao.addEventListener("click", function () {
+          var filtro = botao.dataset.filtro;
+          botoesFiltro.forEach(function (b) { b.setAttribute("aria-pressed", b === botao ? "true" : "false"); });
+          itensGaleria.forEach(function (li) {
+            li.hidden = !(filtro === "todos" || li.dataset.cat === filtro);
+          });
+          galeria.scrollLeft = 0;
+        });
+      });
+
+      // Foto ampliada, com navegação entre as fotos visíveis
       var ampliada = document.getElementById("ampliada");
       var ampliadaImg = document.getElementById("ampliadaImg");
       var ampliadaLegenda = document.getElementById("ampliadaLegenda");
-      document.querySelectorAll(".js-ampliar").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var img = btn.querySelector("img");
-          var legenda = btn.parentNode.querySelector("figcaption");
-          if (!ampliada.showModal) { window.open(btn.dataset.src, "_blank"); return; }
-          ampliadaImg.src = btn.dataset.src;
-          ampliadaImg.alt = img.alt;
-          ampliadaLegenda.textContent = legenda ? legenda.textContent : "";
+      var ampliadaContador = document.getElementById("ampliadaContador");
+      var listaAtual = [], posicao = 0;
+
+      function visiveis() {
+        return itensGaleria.filter(function (li) { return !li.hidden; });
+      }
+      function mostrarFoto(i) {
+        posicao = (i + listaAtual.length) % listaAtual.length;
+        var li = listaAtual[posicao];
+        var btn = li.querySelector(".js-ampliar");
+        ampliadaImg.src = btn.dataset.src;
+        ampliadaImg.alt = li.querySelector("img").alt;
+        ampliadaLegenda.textContent = li.querySelector("figcaption").textContent;
+        ampliadaContador.textContent = (posicao + 1) + " de " + listaAtual.length;
+      }
+      itensGaleria.forEach(function (li) {
+        li.querySelector(".js-ampliar").addEventListener("click", function () {
+          if (!ampliada.showModal) { window.open(this.dataset.src, "_blank"); return; }
+          listaAtual = visiveis();
+          mostrarFoto(listaAtual.indexOf(li));
           ampliada.showModal();
         });
       });
+      document.getElementById("fotoAnterior").addEventListener("click", function () { mostrarFoto(posicao - 1); });
+      document.getElementById("fotoProxima").addEventListener("click", function () { mostrarFoto(posicao + 1); });
       document.getElementById("fecharAmpliada").addEventListener("click", function () { ampliada.close(); });
       ampliada.addEventListener("click", function (e) {
         if (e.target === ampliada || e.target.classList.contains("ampliada-inner")) ampliada.close();
+      });
+      ampliada.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") mostrarFoto(posicao - 1);
+        if (e.key === "ArrowRight") mostrarFoto(posicao + 1);
+      });
+      var toqueX = null;
+      ampliada.addEventListener("touchstart", function (e) { toqueX = e.touches[0].clientX; }, { passive: true });
+      ampliada.addEventListener("touchend", function (e) {
+        if (toqueX === null) return;
+        var dx = e.changedTouches[0].clientX - toqueX;
+        if (Math.abs(dx) > 50) mostrarFoto(posicao + (dx < 0 ? 1 : -1));
+        toqueX = null;
       });
 
       document.getElementById("ano").textContent = new Date().getFullYear();
